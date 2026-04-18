@@ -1,0 +1,11 @@
+services:
+  ml-api:
+    build: .
+    container_name: ml-api-service
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mapear el directorio models local al del contenedor
+      # Esto asegura que los modelos entrenados persistan aunque se reinicie el contenedor
+      - ./models:/code/models
+    restart: unless-stopped
